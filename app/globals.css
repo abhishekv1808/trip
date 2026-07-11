@@ -1,26 +1,301 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 
+/* ── Design system tokens ──────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --forest: #2B3D2A;
+  --forest-deep: #1a2819;
+  --moss: #4C6444;
+  --coffee: #4A2C1D;
+  --terracotta: #C4622D;
+  --terracotta-light: #d47a4a;
+  --mist: #EDE7DA;
+  --cream: #F7F3E9;
+  --gold: #C9A24B;
+  --gold-light: #d4b366;
+  --sage: #8BA888;
+  --sky: #7BA7BC;
+
+  --forest-rgb: 43, 61, 42;
+  --moss-rgb: 76, 100, 68;
+  --coffee-rgb: 74, 44, 29;
+  --terracotta-rgb: 196, 98, 45;
+  --mist-rgb: 237, 231, 218;
+  --cream-rgb: 247, 243, 233;
+  --gold-rgb: 201, 162, 75;
+  --sage-rgb: 139, 168, 136;
+  --sky-rgb: 123, 167, 188;
 }
 
+/* ── Tailwind v4 theme ─────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-moss: var(--moss);
+  --color-coffee: var(--coffee);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-light: var(--terracotta-light);
+  --color-mist: var(--mist);
+  --color-cream: var(--cream);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-sage: var(--sage);
+  --color-sky: var(--sky);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base styles ───────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--mist);
+  color: var(--forest);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+}
+
+/* ── Custom scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--mist);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--moss);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--forest);
+}
+
+/* ── Scroll-driven mist animation ──────────────────────────── */
+@keyframes drift {
+  0%, 100% { transform: translateX(0) translateY(0); opacity: 0.3; }
+  50% { transform: translateX(30px) translateY(-10px); opacity: 0.15; }
+}
+@keyframes driftReverse {
+  0%, 100% { transform: translateX(0) translateY(0); opacity: 0.25; }
+  50% { transform: translateX(-25px) translateY(-8px); opacity: 0.1; }
+}
+
+.mist-layer-1 {
+  animation: drift 12s ease-in-out infinite;
+}
+.mist-layer-2 {
+  animation: driftReverse 16s ease-in-out infinite;
+}
+
+/* ── Bounce animation for scroll cue ───────────────────────── */
+@keyframes softBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+.animate-soft-bounce {
+  animation: softBounce 2s ease-in-out infinite;
+}
+
+/* ── Shimmer animation ─────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--gold-rgb), 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* ── Pulse glow ────────────────────────────────────────────── */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--terracotta-rgb), 0.3); }
+  50% { box-shadow: 0 0 0 8px rgba(var(--terracotta-rgb), 0); }
+}
+.pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+/* ── Float animation ───────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ── Timeline styles ───────────────────────────────────────── */
+.timeline-line {
+  position: absolute;
+  left: 19px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--moss), var(--gold), var(--terracotta));
+  opacity: 0.25;
+}
+
+@media (min-width: 768px) {
+  .timeline-line {
+    left: 23px;
+  }
+}
+
+/* ── Stop card expand animation ────────────────────────────── */
+.stop-card {
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+.stop-card:hover {
+  box-shadow: 0 8px 30px rgba(var(--forest-rgb), 0.1);
+  transform: translateY(-2px);
+}
+
+.stop-card-highlight {
+  position: relative;
+}
+.stop-card-highlight::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(to bottom, var(--terracotta), var(--gold));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.stop-card-highlight:hover::before,
+.stop-card-highlight.expanded::before {
+  opacity: 1;
+}
+
+/* ── Day pill active state ─────────────────────────────────── */
+.day-pill {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.day-pill-active {
+  background: linear-gradient(135deg, var(--terracotta), var(--terracotta-light));
+  color: white;
+  box-shadow: 0 4px 16px rgba(var(--terracotta-rgb), 0.35);
+}
+
+/* ── Budget receipt texture ────────────────────────────────── */
+.receipt-card {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 31px,
+      rgba(var(--coffee-rgb), 0.04) 31px,
+      rgba(var(--coffee-rgb), 0.04) 32px
+    );
+}
+
+/* ── Selection color ───────────────────────────────────────── */
+::selection {
+  background-color: rgba(var(--terracotta-rgb), 0.25);
+  color: var(--forest);
+}
+
+/* ── Utility: glass effect ─────────────────────────────────── */
+.glass {
+  background: rgba(var(--cream-rgb), 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-dark {
+  background: rgba(var(--forest-rgb), 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ── Section divider ornaments ─────────────────────────────── */
+.section-ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+.section-ornament::before,
+.section-ornament::after {
+  content: "";
+  flex: 1;
+  max-width: 80px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(var(--gold-rgb), 0.3), transparent);
+}
+
+/* ── Checkbox styling ──────────────────────────────────────── */
+.packing-check {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--moss);
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.packing-check:checked {
+  background: var(--moss);
+  border-color: var(--moss);
+}
+.packing-check:checked::after {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+.packing-check:hover {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px rgba(var(--moss-rgb), 0.1);
+}
+
+/* ── Gradient text utility ─────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--terracotta), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Section fade-in background ────────────────────────────── */
+.section-alt {
+  background: linear-gradient(
+    180deg,
+    var(--mist) 0%,
+    rgba(var(--cream-rgb), 0.5) 50%,
+    var(--mist) 100%
+  );
+}
+
+/* ── Print styles ──────────────────────────────────────────── */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: black; }
+  .stop-card { break-inside: avoid; }
 }

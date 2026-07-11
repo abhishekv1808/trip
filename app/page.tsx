@@ -1,65 +1,96 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useState } from "react";
+import Hero from "@/components/Hero";
+import StatsBar from "@/components/StatsBar";
+import DayTabs from "@/components/DayTabs";
+import DayTimeline from "@/components/DayTimeline";
+import BudgetTable from "@/components/BudgetTable";
+import PackingChecklist from "@/components/PackingChecklist";
+import ProTips from "@/components/ProTips";
+import EmergencyInfo from "@/components/EmergencyInfo";
+import Footer from "@/components/Footer";
+import ScrollProgressRail from "@/components/ScrollProgressRail";
+import SectionDivider from "@/components/SectionDivider";
+import { days } from "@/data/itinerary";
 
 export default function Home() {
+  const [activeDay, setActiveDay] = useState(days[0].id);
+
+  // Two-way scroll sync: update active day based on scroll position
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+
+    days.forEach((day) => {
+      const el = document.getElementById(day.id);
+      if (!el) return;
+
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setActiveDay(day.id);
+          }
+        },
+        {
+          rootMargin: "-30% 0px -60% 0px",
+          threshold: 0,
+        }
+      );
+
+      observer.observe(el);
+      observers.push(observer);
+    });
+
+    return () => observers.forEach((obs) => obs.disconnect());
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="flex-1">
+      <ScrollProgressRail />
+
+      {/* Hero */}
+      <Hero />
+
+      {/* Stats bar */}
+      <StatsBar />
+
+      {/* Day navigation + timelines */}
+      <div className="mt-14 sm:mt-18">
+        <DayTabs activeDay={activeDay} onDayChange={setActiveDay} />
+
+        {/* Day section divider decoration */}
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent mt-2" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        {/* Day timelines */}
+        {days.map((day) => (
+          <DayTimeline key={day.id} day={day} />
+        ))}
+      </div>
+
+      <SectionDivider emoji="💰" />
+
+      {/* Budget */}
+      <BudgetTable />
+
+      <SectionDivider emoji="🎒" />
+
+      {/* Packing Checklist */}
+      <PackingChecklist />
+
+      <SectionDivider emoji="💡" />
+
+      {/* Pro Tips */}
+      <ProTips />
+
+      <SectionDivider emoji="🚨" />
+
+      {/* Emergency Info */}
+      <EmergencyInfo />
+
+      {/* Footer */}
+      <Footer />
+    </main>
   );
 }
